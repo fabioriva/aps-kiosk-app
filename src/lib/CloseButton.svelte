@@ -36,7 +36,7 @@
   <!-- </div> -->
   <button
     class="rounded-full w-80 h-80
-         bg-gradient-to-b from-yellow-300 via-yellow-500 to-yellow-700
+         bg-linear-to-b from-yellow-300 via-yellow-500 to-yellow-700
          active:from-yellow-400 active:via-yellow-600 active:to-yellow-800
          shadow-md active:shadow-inner
          border-8 border-silver-900
