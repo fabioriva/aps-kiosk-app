@@ -24,6 +24,7 @@
 		};
 		socket.onmessage = (event) => {
 			wsState.message = JSON.parse(event.data);
+			console.log(wsState.message);
 		};
 		socket.onclose = () => {
 			wsState.connected = false;
@@ -56,6 +57,13 @@
 		</div>
 	</div>
 	{@render children()}
+	<div
+		class="absolute bottom-0 w-full h-[70px] flex items-center justify-center font-bold text-3xl"
+	>
+		{#if wsState.message?.card !== 0}
+			<h1>Tag # {wsState.message?.card} UID {wsState.message?.uid.substring(0, 8)}</h1>
+		{/if}
+	</div>
 </div>
 
 <!-- <div style="display:none">
