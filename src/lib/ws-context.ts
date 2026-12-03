@@ -1,9 +1,19 @@
 import { createContext } from "svelte";
 
-interface WSState {
+interface WSMessage {
+  comm: boolean;
+  lang: number;
+  page: number;
+  card: number;
+  uid?: string;
+  closeMesg: number;
+  errorMesg: number;
+  successMesg: number;
+}
+
+export interface WSState {
   connected: boolean;
-  // messages: string[];
-  message: any;
+  message: WSMessage | undefined;
 }
 
 export const [getWSContext, setWSContext] = createContext<WSState>();

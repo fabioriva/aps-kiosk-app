@@ -11,20 +11,19 @@
 	import { getWSContext } from '$lib/ws-context';
 
 	const ws = getWSContext();
-	// $inspect(ws);
 
-	const lang = $derived(locales[ws.message?.lang]);
 	$effect(() => {
+		const message = ws.message;
+		if (!message) return;
+		const lang = locales[message.lang];
 		if (!lang) return;
 		setLocale(lang);
 		// Set IP address
-		if (ws.message.page === 11) goto('/ip');
+		if (message.page === 11) goto('/ip');
 		// Write Tag
-		if (ws.message.page === 12) goto('/tag');
+		if (message.page === 12) goto('/tag');
 	});
 </script>
-
-<!-- <button onclick={() => setLocale(ws.message?.lang)}>{lang}</button> -->
 
 {#if !ws.message?.comm}
 	<video autoplay loop muted src="sotefin.mp4"></video>

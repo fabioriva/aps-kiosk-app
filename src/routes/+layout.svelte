@@ -4,12 +4,12 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	// import { getLocale, locales, localizeHref } from '$lib/paraglide/runtime';
-	import { setWSContext } from '$lib/ws-context';
+	import { setWSContext, type WSState } from '$lib/ws-context';
 	import './layout.css';
 	import favicon from '$lib/assets/favicon.svg';
 	import { PUBLIC_NAME, PUBLIC_WS } from '$env/static/public';
 
-	let wsState = $state({
+	let wsState = $state<WSState>({
 		connected: false,
 		message: undefined
 	});
@@ -60,8 +60,8 @@
 	<div
 		class="absolute bottom-0 w-full h-[70px] flex items-center justify-center font-bold text-3xl"
 	>
-		{#if wsState.message?.card !== 0}
-			<h1>Tag # {wsState.message?.card} UID {wsState.message?.uid.substring(0, 8)}</h1>
+		{#if wsState.message && wsState.message.card !== 0}
+			<h1>Tag # {wsState.message.card} UID {wsState.message.uid?.substring(0, 8)}</h1>
 		{/if}
 	</div>
 </div>
