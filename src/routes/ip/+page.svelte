@@ -58,7 +58,7 @@
 				class="border p-2 rounded w-full"
 				placeholder="192.168.0.201"
 				bind:value={ip}
-				on:focus={() => handleFocus('ip', ip)}
+				onfocus={() => handleFocus('ip', ip)}
 			/>
 		</div>
 
@@ -69,7 +69,7 @@
 				class="border p-2 rounded w-full"
 				placeholder="24"
 				bind:value={mask}
-				on:focus={() => handleFocus('mask', mask)}
+				onfocus={() => handleFocus('mask', mask)}
 			/>
 		</div>
 
@@ -80,7 +80,7 @@
 				class="border p-2 rounded w-full"
 				placeholder="192.168.1.1"
 				bind:value={gateway}
-				on:focus={() => handleFocus('gateway', gateway)}
+				onfocus={() => handleFocus('gateway', gateway)}
 			/>
 		</div>
 
@@ -91,7 +91,7 @@
 				class="border p-2 rounded w-full"
 				placeholder="1.1.1.1 8.8.8.8"
 				bind:value={dns}
-				on:focus={() => handleFocus('dns', dns)}
+				onfocus={() => handleFocus('dns', dns)}
 			/>
 		</div>
 
