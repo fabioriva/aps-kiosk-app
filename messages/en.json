@@ -33,5 +33,6 @@
         "success.3": "Exit started",
         "success.4": "Entry in progress",
         "success.5": "Exit in progress",
+	"status_unknown": "Status unavailable",
 	"swipe_to_start": "Swipe tag to start"
 }

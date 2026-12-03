@@ -3,11 +3,18 @@
   import { getWSContext } from "$lib/ws-context";
 
   const ws = getWSContext();
+  const errorMessages = [
+    m["error.0"], m["error.1"], m["error.2"], m["error.3"], m["error.4"],
+    m["error.5"], m["error.6"], m["error.7"], m["error.8"], m["error.9"],
+    m["error.10"], m["error.11"], m["error.12"]
+  ];
+  const code = $derived(ws.message?.errorMesg);
+  const errorMessage = $derived(typeof code === "number" ? errorMessages[code] : undefined);
 </script>
 
 <div class="flex flex-col gap-24 items-center text-center">
   <h1 class="font-bold px-6 text-6xl text-red-700 tracking-tighter uppercase">
-    {m[`error.${ws.message?.errorMesg}`]({ card: 10})}
+    {errorMessage && ws.message ? errorMessage({ card: ws.message.card }) : m["error.0"]()}
   </h1>
   <svg
     width="360"

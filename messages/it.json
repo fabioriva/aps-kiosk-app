@@ -33,5 +33,6 @@
         "success.3": "Uscita confermata",
         "success.4": "Entrata in corso",
         "success.5": "Uscita in corso",
+	"status_unknown": "Esito non disponibile",
 	"swipe_to_start": "Avvicina la tessera per iniziare"
 }

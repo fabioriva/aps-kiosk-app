@@ -3,15 +3,23 @@
   import { getWSContext } from "$lib/ws-context";
 
   const ws = getWSContext();
+  const successMessages = [
+    m["success.0"], m["success.1"], m["success.2"],
+    m["success.3"], m["success.4"], m["success.5"]
+  ];
+  const code = $derived(ws.message?.successMesg);
+  const successMessage = $derived(typeof code === "number" ? successMessages[code] : undefined);
 </script>
 
 <div class="flex flex-col gap-24 items-center text-center">
   <h1
-    class="font-bold px-6 text-6xl text-green-700 tracking-tighter uppercase w-full"
+    class="font-bold px-6 text-6xl tracking-tighter uppercase w-full"
+    class:text-green-700={successMessage !== undefined}
   >
-    {m[`success.${ws.message?.successMesg}`]()}
+    {successMessage ? successMessage() : m.status_unknown()}
   </h1>
   <svg
+    class:hidden={successMessage === undefined}
     width="360"
     height="360"
     viewBox="0 0 512 512"
