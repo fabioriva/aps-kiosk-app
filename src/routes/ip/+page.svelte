@@ -97,9 +97,7 @@
 
 		<button class="bg-blue-600 text-white px-4 py-2 rounded w-full"> Apply </button>
 		{#if form?.error}
-			<!-- this message is ephemeral; it exists because the page was rendered in
-	       response to a form submission. it will vanish if the user reloads -->
-			<p class="text-center">Error, something went wrong!</p>
+			<p class="text-center" role="alert">{form.error}</p>
 		{/if}
 	</form>
 
