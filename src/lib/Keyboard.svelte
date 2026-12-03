@@ -1,18 +1,19 @@
-<script>
+<script lang="ts">
 	import { onDestroy, onMount } from 'svelte';
+	import type { SimpleKeyboard } from 'simple-keyboard/build/index.js';
 	import 'simple-keyboard/build/css/index.css';
 
 	export let value = '';
 	export let showKeyboard = false;
-	export let onEnter = () => {};
-	export let onChange = () => {};
+	export let onEnter: (value: string) => void = () => {};
+	export let onChange: (value: string) => void = () => {};
 
-	let container;
-	let keyboard;
+	let container: HTMLDivElement | undefined;
+	let keyboard: SimpleKeyboard | undefined;
 
 	onMount(async () => {
-		const module = await import('simple-keyboard/build/index.js');
-		const Keyboard = module.SimpleKeyboard;
+		const { SimpleKeyboard: Keyboard } = await import('simple-keyboard/build/index.js');
+		if (!container) return;
 
 		keyboard = new Keyboard(container, {
 			layout: {

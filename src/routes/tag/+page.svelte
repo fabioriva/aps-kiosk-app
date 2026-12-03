@@ -7,6 +7,7 @@
 		showKeyboard = true;
 	}
 
+	/** @param {string} value */
 	function handleEnter(value) {
 		console.log('Enter premuto:', value);
 		// Esegui qui la logica della pagina, ad esempio una chiamata API.
