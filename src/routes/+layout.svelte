@@ -1,9 +1,5 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import type { Pathname } from '$app/types';
-	import { resolve } from '$app/paths';
-	import { page } from '$app/state';
-	// import { getLocale, locales, localizeHref } from '$lib/paraglide/runtime';
 	import { setWSContext, type WSState } from '$lib/ws-context';
 	import './layout.css';
 	import favicon from '$lib/assets/favicon.svg';
@@ -15,20 +11,37 @@
 	});
 	// $inspect(wsState);
 
-	let socket: WebSocket | null = null;
+	const stateTimeoutMs = 3000;
 
 	onMount(() => {
-		socket = new WebSocket(PUBLIC_WS);
+		const socket = new WebSocket(PUBLIC_WS);
+		let expiry: ReturnType<typeof setTimeout> | undefined;
+		const clearState = () => {
+			clearTimeout(expiry);
+			wsState.message = undefined;
+		};
+
 		socket.onopen = () => {
 			wsState.connected = true;
 		};
 		socket.onmessage = (event) => {
-			wsState.message = JSON.parse(event.data);
-			console.log(wsState.message);
+			try {
+				const message = JSON.parse(event.data);
+				if (typeof message?.comm !== 'boolean') return;
+				wsState.message = message;
+			} catch {
+				return;
+			}
+			clearTimeout(expiry);
+			expiry = setTimeout(clearState, stateTimeoutMs);
 		};
 		socket.onclose = () => {
 			wsState.connected = false;
-			wsState.message = undefined;
+			clearState();
+		};
+		return () => {
+			clearTimeout(expiry);
+			socket.close();
 		};
 	});
 	setWSContext(wsState);
@@ -47,10 +60,6 @@
 			Sotefin SA <span class="bg-red-600 px-3">Aps Kiosk {PUBLIC_NAME}</span>
 		</h1>
 		<div class={`${wsState.message?.comm ? 'text-green-700' : 'text-red-600'}`}>
-			<!-- {wsState.message?.lang !== undefined
-        ? locales[wsState.message?.lang]
-        : undefined} -->
-			<!-- <span>{getLocale()}</span> -->
 			<!-- {wsState.message?.page !== undefined
         ? "P" + wsState.message?.page
         : undefined} -->
@@ -66,9 +75,3 @@
 		{/if}
 	</div>
 </div>
-
-<!-- <div style="display:none">
-	{#each locales as locale (locale)}
-		<a href={resolve(localizeHref(page.url.pathname, { locale }) as Pathname)}>{locale}</a>
-	{/each}
-</div> -->
