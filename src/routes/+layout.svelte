@@ -28,6 +28,7 @@
 		};
 		socket.onclose = () => {
 			wsState.connected = false;
+			wsState.message = undefined;
 		};
 	});
 	setWSContext(wsState);
